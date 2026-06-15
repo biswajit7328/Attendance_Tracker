@@ -1,0 +1,52 @@
+{% extends 'attendance_app/base.html' %}
+
+{% block title %}Employees - Attendance Tracker{% endblock %}
+
+{% block content %}
+<h1>Employees</h1>
+
+<div class="search-box">
+    <form method="GET" style="display: flex; gap: 10px; width: 100%;">
+        <input type="text" name="search" placeholder="Search by name or employee ID" value="{{ search }}">
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+</div>
+
+<div style="margin-bottom: 20px;">
+    <a href="{% url 'employee_create' %}" class="btn btn-success">+ Add New Employee</a>
+</div>
+
+{% if employees %}
+<table>
+    <thead>
+        <tr>
+            <th>Employee ID</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Designation</th>
+            <th>Contact</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for employee in employees %}
+        <tr>
+            <td>{{ employee.employee_id }}</td>
+            <td>{{ employee.user.first_name }} {{ employee.user.last_name }}</td>
+            <td>{{ employee.department }}</td>
+            <td>{{ employee.designation }}</td>
+            <td>{{ employee.contact_number }}</td>
+            <td>
+                <a href="{% url 'employee_edit' employee.id %}" class="btn btn-primary" style="padding: 5px 10px;">Edit</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="empty-state">
+    <p>No employees found.</p>
+    <a href="{% url 'employee_create' %}" class="btn btn-success">Add the first employee</a>
+</div>
+{% endif %}
+{% endblock %}

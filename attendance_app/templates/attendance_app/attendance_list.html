@@ -1,0 +1,85 @@
+{% extends 'attendance_app/base.html' %}
+
+{% block title %}Attendance - Attendance Tracker{% endblock %}
+
+{% block content %}
+<h1>Attendance Records</h1>
+
+<div style="background: white; padding: 20px; border-radius: 4px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+    <form method="GET" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+        <div class="form-group" style="margin: 0;">
+            <label>Employee</label>
+            {{ filter_form.employee }}
+        </div>
+        
+        <div class="form-group" style="margin: 0;">
+            <label>Status</label>
+            {{ filter_form.status }}
+        </div>
+        
+        <div class="form-group" style="margin: 0;">
+            <label>From Date</label>
+            {{ filter_form.from_date }}
+        </div>
+        
+        <div class="form-group" style="margin: 0;">
+            <label>To Date</label>
+            {{ filter_form.to_date }}
+        </div>
+        
+        <div style="display: flex; gap: 10px; align-items: flex-end;">
+            <button type="submit" class="btn btn-primary">Filter</button>
+            <a href="{% url 'attendance_list' %}" class="btn btn-secondary">Clear</a>
+        </div>
+    </form>
+</div>
+
+<div style="margin-bottom: 20px;">
+    <a href="{% url 'attendance_create' %}" class="btn btn-success">+ Mark Attendance</a>
+</div>
+
+{% if attendances %}
+<table>
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Employee</th>
+            <th>Status</th>
+            <th>Check-in</th>
+            <th>Check-out</th>
+            <th>Remarks</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for attendance in attendances %}
+        <tr>
+            <td>{{ attendance.date }}</td>
+            <td>{{ attendance.employee.user.first_name }} {{ attendance.employee.user.last_name }}</td>
+            <td>
+                <span style="padding: 5px 10px; border-radius: 4px; 
+                    {% if attendance.status == 'Present' %}background-color: #d4edda; color: #155724;
+                    {% elif attendance.status == 'Absent' %}background-color: #f8d7da; color: #721c24;
+                    {% elif attendance.status == 'Leave' %}background-color: #d1ecf1; color: #0c5460;
+                    {% else %}background-color: #fff3cd; color: #856404;
+                    {% endif %}">
+                    {{ attendance.status }}
+                </span>
+            </td>
+            <td>{{ attendance.check_in_time|default:"-" }}</td>
+            <td>{{ attendance.check_out_time|default:"-" }}</td>
+            <td>{{ attendance.remarks|truncatewords:5 }}</td>
+            <td>
+                <a href="{% url 'attendance_edit' attendance.id %}" class="btn btn-primary" style="padding: 5px 10px;">Edit</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="empty-state">
+    <p>No attendance records found.</p>
+    <a href="{% url 'attendance_create' %}" class="btn btn-success">Mark attendance</a>
+</div>
+{% endif %}
+{% endblock %}

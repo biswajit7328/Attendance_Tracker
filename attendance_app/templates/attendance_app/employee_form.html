@@ -1,0 +1,102 @@
+{% extends 'attendance_app/base.html' %}
+
+{% block title %}Employee Form - Attendance Tracker{% endblock %}
+
+{% block content %}
+<h1>{% if emp_form.instance.id %}Edit Employee{% else %}Add New Employee{% endif %}</h1>
+
+<form method="POST" style="max-width: 600px;">
+    {% csrf_token %}
+    
+    <h2>User Details</h2>
+    <div class="form-group">
+        <label for="{{ user_form.username.id_for_label }}">Username</label>
+        {{ user_form.username }}
+        {% if user_form.username.errors %}
+        <div class="alert alert-error">{{ user_form.username.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ user_form.first_name.id_for_label }}">First Name</label>
+        {{ user_form.first_name }}
+        {% if user_form.first_name.errors %}
+        <div class="alert alert-error">{{ user_form.first_name.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ user_form.last_name.id_for_label }}">Last Name</label>
+        {{ user_form.last_name }}
+        {% if user_form.last_name.errors %}
+        <div class="alert alert-error">{{ user_form.last_name.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ user_form.email.id_for_label }}">Email</label>
+        {{ user_form.email }}
+        {% if user_form.email.errors %}
+        <div class="alert alert-error">{{ user_form.email.errors }}</div>
+        {% endif %}
+    </div>
+    
+    {% if not emp_form.instance.id %}
+    <div class="form-group">
+        <label for="id_password">Password</label>
+        <input type="password" id="id_password" name="password" required>
+    </div>
+    {% endif %}
+    
+    <h2>Employee Details</h2>
+    <div class="form-group">
+        <label for="{{ emp_form.employee_id.id_for_label }}">Employee ID</label>
+        {{ emp_form.employee_id }}
+        {% if emp_form.employee_id.errors %}
+        <div class="alert alert-error">{{ emp_form.employee_id.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ emp_form.department.id_for_label }}">Department</label>
+        {{ emp_form.department }}
+        {% if emp_form.department.errors %}
+        <div class="alert alert-error">{{ emp_form.department.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ emp_form.designation.id_for_label }}">Designation</label>
+        {{ emp_form.designation }}
+        {% if emp_form.designation.errors %}
+        <div class="alert alert-error">{{ emp_form.designation.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ emp_form.contact_number.id_for_label }}">Contact Number</label>
+        {{ emp_form.contact_number }}
+        {% if emp_form.contact_number.errors %}
+        <div class="alert alert-error">{{ emp_form.contact_number.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ emp_form.date_of_joining.id_for_label }}">Date of Joining</label>
+        {{ emp_form.date_of_joining }}
+        {% if emp_form.date_of_joining.errors %}
+        <div class="alert alert-error">{{ emp_form.date_of_joining.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ emp_form.is_active.id_for_label }}">Active</label>
+        {{ emp_form.is_active }}
+    </div>
+    
+    <div class="button-group">
+        <button type="submit" class="btn btn-success">{% if emp_form.instance.id %}Update{% else %}Create{% endif %}</button>
+        <a href="{% url 'employee_list' %}" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>
+{% endblock %}

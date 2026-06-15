@@ -1,0 +1,64 @@
+{% extends 'attendance_app/base.html' %}
+
+{% block title %}Attendance Form - Attendance Tracker{% endblock %}
+
+{% block content %}
+<h1>{% if form.instance.id %}Edit Attendance{% else %}Mark Attendance{% endif %}</h1>
+
+<form method="POST" style="max-width: 600px;">
+    {% csrf_token %}
+    
+    <div class="form-group">
+        <label for="{{ form.employee.id_for_label }}">Employee</label>
+        {{ form.employee }}
+        {% if form.employee.errors %}
+        <div class="alert alert-error">{{ form.employee.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ form.date.id_for_label }}">Date</label>
+        {{ form.date }}
+        {% if form.date.errors %}
+        <div class="alert alert-error">{{ form.date.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ form.status.id_for_label }}">Status</label>
+        {{ form.status }}
+        {% if form.status.errors %}
+        <div class="alert alert-error">{{ form.status.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ form.check_in_time.id_for_label }}">Check-in Time</label>
+        {{ form.check_in_time }}
+        {% if form.check_in_time.errors %}
+        <div class="alert alert-error">{{ form.check_in_time.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ form.check_out_time.id_for_label }}">Check-out Time</label>
+        {{ form.check_out_time }}
+        {% if form.check_out_time.errors %}
+        <div class="alert alert-error">{{ form.check_out_time.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div class="form-group">
+        <label for="{{ form.remarks.id_for_label }}">Remarks</label>
+        {{ form.remarks }}
+        {% if form.remarks.errors %}
+        <div class="alert alert-error">{{ form.remarks.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div class="button-group">
+        <button type="submit" class="btn btn-success">{% if form.instance.id %}Update{% else %}Save{% endif %}</button>
+        <a href="{% url 'attendance_list' %}" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>
+{% endblock %}
